@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joseph Chat</title>
 <meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ocon.png">
+<link rel="apple-touch-icon" href="ocon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0f14;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;background:rgba(11,15,20,.95);backdrop-filter:blur(10px);padding:16px;border-bottom:1px solid #1e293b;z-index:5}
+header{position:sticky;top:0;background:rgba(11,15,20,.95);backdrop-filter:blur(10px);padding:14px 16px;border-bottom:1px solid #1e293b;z-index:5;display:flex;align-items:center;gap:12px}
+header img{width:48px;height:48px;border-radius:14px;object-fit:cover}
 .logo{font-size:24px;font-weight:900}.logo span{color:#25D366}
 .sub{color:#94a3b8;font-size:13px;margin-top:3px}
-.container{max-width:520px;margin:auto;padding:18px 14px 40px}
+.container{max-width:520px;margin:auto;padding:18px 14px 90px}
 .card{background:#111827;border:1px solid #1e293b;border-radius:22px;padding:20px;box-shadow:0 15px 40px rgba(0,0,0,.35)}
 h2{font-size:26px;margin-bottom:6px}.hint{color:#94a3b8;margin-bottom:16px;line-height:1.4}
 input{width:100%;padding:15px;margin:8px 0;background:#0b0f14;color:#fff;border:1px solid #263244;border-radius:14px;font-size:16px;outline:none}
@@ -32,12 +36,16 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 .sendRow{display:flex;gap:8px}.sendRow input{flex:1}.sendRow button{width:82px}
 .badge{display:inline-block;background:rgba(37,211,102,.15);color:#25D366;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}
 .empty{color:#94a3b8;text-align:center;padding:25px 10px;line-height:1.5}
+#installBtn{display:none;position:fixed;left:14px;right:14px;bottom:14px;width:auto;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
 <header>
+<img src="ocon.png" alt="Joseph Chat logo">
+<div>
 <div class="logo">Joseph <span>Chat</span> 💬</div>
 <div class="sub">Chat online • Messages update every 0.5 seconds</div>
+</div>
 </header>
 
 <div class="container">
@@ -80,6 +88,8 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 </div>
 </div>
 </div>
+
+<button id="installBtn" class="green" onclick="installApp()">📲 Install Joseph Chat App</button>
 
 <script>
 const API="https://tvbnvvcpxwvmxjxrpjqx.supabase.co/rest/v1/";
@@ -165,6 +175,10 @@ async function sendMessage(){
   lastCount=-1;loadMessages();
  }catch(e){alert("Send failed: "+e.message);$("message-input").value=text}
 }
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").style.display="block"});
+async function installApp(){if(!installPrompt)return alert("Tap Chrome menu ⋮ then Install app");installPrompt.prompt();await installPrompt.userChoice}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 if(currentUser)openDashboard();
 </script>
 </body>
