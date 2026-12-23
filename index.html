@@ -37,7 +37,7 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 <body>
 <header>
 <div class="logo">Joseph <span>Chat</span> 💬</div>
-<div class="sub">Chat online • Messages update every 2 seconds</div>
+<div class="sub">Chat online • Messages update every 0.5 seconds</div>
 </header>
 
 <div class="container">
@@ -137,7 +137,7 @@ function openChat(id,name){
  chattingWith=id;lastCount=-1;
  $("dashboard").style.display="none";$("chat-section").style.display="block";
  $("chat-with").textContent="💬 "+name;loadMessages();
- clearInterval(timer);timer=setInterval(loadMessages,2000);
+ clearInterval(timer);timer=setInterval(loadMessages,500);
 }
 function backToDashboard(){chattingWith=null;clearInterval(timer);openDashboard()}
 async function loadMessages(){
