@@ -14,14 +14,16 @@ header img{width:46px;height:46px;border-radius:13px;object-fit:cover;background
 #drawer{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:#111827;border-right:1px solid #263244;z-index:50;padding:18px;transform:translateX(-105%);transition:.25s;overflow-y:auto}
 #drawer.open{transform:translateX(0)}
 .drawerTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.drawerTop button{width:42px;height:42px;padding:0;margin:0}
+.menuChoice{display:flex;gap:12px;align-items:center;text-align:left;background:#0b0f14;color:#fff;border:1px solid #263244;padding:16px}
+.menuChoice span:first-child{font-size:28px}.menuChoice small{display:block;color:#94a3b8;margin-top:3px;font-weight:400}
 .container{max-width:560px;margin:auto;padding:16px 12px 90px}
 .card{background:#111827;border:1px solid #1e293b;border-radius:22px;padding:20px;margin-bottom:14px}
 h2{font-size:27px;margin:12px 0 6px}.hint{color:#94a3b8;margin-bottom:12px;line-height:1.5}
 input{width:100%;padding:15px;margin:8px 0;background:#0b0f14;color:#fff;border:1px solid #263244;border-radius:14px;font-size:16px;outline:none}
-input:focus{border-color:#25D366}
 button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
-.green{background:#25D366;color:#04150a}.dark{background:#1e293b;color:#fff}.link{background:none;color:#25D366;text-decoration:underline}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.top button{width:auto;padding:10px 14px;margin:0}
+.green{background:#25D366;color:#04150a}.dark{background:#1e293b;color:#fff}.red{background:#ef4444;color:#fff}.link{background:none;color:#25D366;text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.top button{width:auto;padding:10px 12px;margin:0}
+.callBtns{display:flex;gap:7px;flex:none}.callBtns button{width:46px;height:46px;border-radius:50%;font-size:19px;padding:0}
 .avatarWrap{position:relative;flex:none}
 .avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
 .avatar.group{background:linear-gradient(135deg,#8b5cf6,#2563eb)}
@@ -29,10 +31,10 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 .userBtn{display:flex;align-items:center;gap:12px;text-align:left;background:#0b0f14;color:#fff;border:1px solid #263244;padding:12px;user-select:none}
 .userMain{flex:1;min-width:0}.userMain b{display:block}
 .preview{display:block;color:#94a3b8;font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
-.unreadText{color:#fff!important;font-weight:700}.onlineText{color:#25D366!important;font-weight:700}.typingText{color:#25D366!important;font-weight:900;font-style:italic}
+.boldText{color:#fff!important;font-weight:700}.onlineText{color:#25D366!important;font-weight:700}.typingText{color:#25D366!important;font-weight:900;font-style:italic}
 .meta{text-align:right;flex:none}.meta small{color:#94a3b8;font-size:11px;display:block}
-.badgeUnread{background:#25D366;color:#04150a;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 6px;margin-top:5px}
-.chatHead{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
+.badgeCount{background:#25D366;color:#04150a;border-radius:99px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 6px;margin-top:5px}
+.chatHead{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer;flex:1}
 .chat-box{height:52vh;overflow-y:auto;background:#0b0f14;border:1px solid #263244;border-radius:18px;padding:14px}
 .dateSep{text-align:center;margin:14px 0 8px;clear:both}.dateSep span{background:#1e293b;color:#cbd5e1;font-size:11px;padding:5px 11px;border-radius:99px}
 .message{max-width:84%;padding:10px 13px;margin:7px 0;border-radius:18px;clear:both;word-wrap:break-word;line-height:1.45;user-select:none}
@@ -58,24 +60,55 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 .memberRow .avatar{width:40px;height:40px;font-size:16px}.memberRow div{flex:1}
 .addTap{display:flex;align-items:center;gap:10px;text-align:left;background:#111827;color:#fff;border:1px solid #263244;padding:11px}
 .addTap .avatar{width:42px;height:42px}.plus{color:#25D366;font-size:24px;font-weight:900}
+.stats{display:flex;gap:10px;margin:12px 0}.stat{flex:1;background:#0b0f14;border:1px solid #263244;border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:26px;color:#25D366;display:block}.stat span{color:#94a3b8;font-size:12px}
+#callScreen{display:none;position:fixed;inset:0;background:#020617;z-index:200;padding:18px;text-align:center}
+#remoteVideo{width:100%;height:62vh;object-fit:cover;background:#111827;border-radius:22px}
+#localVideo{width:110px;height:150px;object-fit:cover;background:#1e293b;border-radius:16px;position:absolute;right:28px;top:96px;border:2px solid #25D366}
+.callControls{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.callControls button{width:64px;height:64px;border-radius:50%;font-size:24px;padding:0;margin:0}
+#incoming{display:none;position:fixed;left:14px;right:14px;top:84px;z-index:190;background:#14532d;border:1px solid #25D366;border-radius:22px;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#incoming .row{display:flex;gap:10px}
 </style></head>
 <body>
 <header><button id="menuBtn" onclick="openMenu()">☰</button><img src="ocon.png" alt="logo">
-<div><div class="logo">Joseph <span>Chat</span> 💬</div><div class="sub">Private • Groups • Typing</div></div></header>
-
+<div><div class="logo">Joseph <span>Chat</span> 💬</div><div class="sub">Private • Groups • Calls</div></div></header>
 <div id="overlay" onclick="closeMenu()"></div>
+
 <aside id="drawer">
 <div class="drawerTop"><h3>☰ Menu</h3><button class="dark" onclick="closeMenu()">✕</button></div>
-<div id="drawerUser" class="hint"></div><hr style="border-color:#1e293b;margin:14px 0">
+<div id="drawerUser" class="hint"></div>
+<button class="menuChoice" onclick="showMenuSection('group')"><span>👥</span><span>Create Group<small>Make a group and tap friends to add</small></span></button>
+<button class="menuChoice" onclick="showMenuSection('friend')"><span>➕</span><span>Add Friend<small>Add a person using their 4-digit ID</small></span></button>
+
+<div id="menuGroup" style="display:none;margin-top:16px">
 <h3>👥 Create Group</h3><p class="hint">Tap contacts, or type IDs separated by comma.</p>
 <input id="group-name" placeholder="Group name e.g. Family 🔥">
-<input id="group-members" placeholder="IDs: 1234,5678">
-<div id="groupTapList"></div>
+<input id="group-members" placeholder="IDs: 1234,5678"><div id="groupTapList"></div>
 <div class="error" id="groupError"></div><div class="success" id="groupSuccess"></div>
-<button class="green" onclick="createGroup()">Create Group</button>
-<hr style="border-color:#1e293b;margin:14px 0">
-<button class="dark" onclick="logout()">Logout</button>
+<button class="green" onclick="createGroup()">Create Group</button></div>
+
+<div id="menuFriend" style="display:none;margin-top:16px">
+<h3>➕ Add Friend</h3><p class="hint">Ask your friend for their 4-digit Joseph Chat ID.</p>
+<div class="addRow"><input id="menu-add-id" inputmode="numeric" maxlength="4" placeholder="0000">
+<button class="green" onclick="addContactFrom('menu-add-id','menuAddError','menuAddSuccess')">Add</button></div>
+<div class="error" id="menuAddError"></div><div class="success" id="menuAddSuccess"></div></div>
+
+<hr style="border-color:#1e293b;margin:16px 0"><button class="dark" onclick="logout()">Logout</button>
 </aside>
+
+<div id="incoming"><h3 id="incomingTitle">📞 Incoming call</h3><p class="hint" id="incomingText"></p>
+<div class="row"><button class="green" onclick="acceptCall()">✅ Accept</button>
+<button class="red" onclick="rejectCall()">❌ Reject</button></div></div>
+
+<div id="callScreen"><h2 id="callTitle">Call</h2><p class="hint" id="callStatus">Connecting...</p>
+<video id="remoteVideo" autoplay playsinline></video>
+<video id="localVideo" autoplay playsinline muted></video>
+<div class="callControls">
+<button class="dark" id="muteBtn" onclick="toggleMute()">🎤</button>
+<button class="red" onclick="endCall(true)">📵</button>
+<button class="dark" id="camBtn" onclick="toggleCam()">🎥</button>
+</div></div>
 
 <div class="container">
 <div class="card" id="login-section" style="display:none">
@@ -96,13 +129,21 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 <div class="card">
 <div class="top"><div><strong id="welcome-msg"></strong><div class="sub">🟢 Online</div></div>
 <button class="dark" onclick="logout()">Logout</button></div>
-<div class="myId"><div class="sub">Your ID</div><b id="myIdText"></b>
+<div class="myId"><div class="sub">Your ID, share it with friends</div><b id="myIdText"></b>
 <button class="dark" onclick="copyMyId()">📋 Copy My ID</button></div>
-<h3>Add Person by ID</h3>
+<div class="stats">
+<div class="stat"><b id="friendCount">0</b><span>👤 Friends</span></div>
+<div class="stat"><b id="groupCount">0</b><span>👥 Groups</span></div>
+<div class="stat"><b id="onlineCount">0</b><span>🟢 Online friends</span></div>
+</div>
+<div id="noFriends" style="display:none;text-align:center;padding:10px 0">
+<h3>👋 No friends yet</h3><p class="hint">Add your first friend using their 4-digit ID to start chatting and calling.</p>
+<button class="green" onclick="focusAddFriend()">➕ Add Friend</button></div>
+<h3 id="addFriendTitle">➕ Add Friend by ID</h3>
 <div class="addRow"><input id="add-id" inputmode="numeric" maxlength="4" placeholder="0000">
-<button class="green" onclick="addContact()">Add</button></div>
+<button class="green" onclick="addContactFrom('add-id','addError','addSuccess')">Add</button></div>
 <div class="error" id="addError"></div><div class="success" id="addSuccess"></div>
-<p class="hint">Create group: tap ☰ top-left.</p></div>
+<p class="hint">Or tap ☰ top-left for Create Group / Add Friend.</p></div>
 <div class="card"><h3>💬 My Chats</h3><p class="hint">Long-press chat to delete / leave.</p>
 <div id="chat-list"></div><div class="status" id="dashStatus"></div></div>
 </div>
@@ -111,8 +152,11 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 <div class="top"><div class="chatHead" onclick="toggleGroupPanel()">
 <div class="avatarWrap"><div class="avatar" id="chatAvatar">?</div><span class="presence" id="chatPresence"></span></div>
 <div><strong id="chat-with"></strong><div class="sub" id="chatSub"></div></div></div>
-<button class="dark" onclick="backToDashboard()">← Back</button></div>
-
+<div class="callBtns" id="callBtns">
+<button class="dark" title="Audio call" onclick="startCall(false)">📞</button>
+<button class="dark" title="Video call" onclick="startCall(true)">🎥</button>
+</div>
+<button class="dark" onclick="backToDashboard()">←</button></div>
 <div id="groupPanel"><h3 id="groupPanelTitle">👥 Group Members</h3><div id="currentMembers"></div>
 <hr style="border-color:#1e293b;margin:14px 0"><h4>➕ Add Member</h4>
 <p class="hint">Tap person to add instantly, or type ID.</p>
@@ -120,14 +164,13 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 <button class="green" onclick="addMemberById()">Add</button></div>
 <div class="error" id="memberError"></div><div class="success" id="memberSuccess"></div>
 <div id="tapAddList"></div></div>
-
 <div class="chat-box" id="chat-box"></div>
 <div class="replyBar" id="replyBar"><div><b id="replyName"></b><p id="replyText"></p></div>
 <button class="dark" onclick="cancelReply()">✕</button></div>
 <div class="sendRow"><input id="message-input" placeholder="Type a message..." autocomplete="off"
 oninput="onTyping()" onkeydown="if(event.key==='Enter')sendMessage()">
 <button class="green" onclick="sendMessage()">➤</button></div>
-<div class="status">Group: tap group name for members • ↩ reply • 🗑 delete yours</div>
+<div class="status">📞 audio call • 🎥 video call • Group: tap name for members</div>
 </div></div></div>
 <button id="installBtn" class="green" onclick="installApp()">📲 Install App</button>
 
@@ -140,17 +183,23 @@ let currentUser=null,mode=null,chattingWith=null,chattingName="",currentGroup=nu
 let contacts=[],groups=[],groupMembers=[],allMsgs=[],groupMsgs=[],presenceMap={};
 let replyingTo=null,syncTimer=null,heartTimer=null,lastHash="",lastChatHash="";
 let selectedForGroup=new Set(),lastTypingSent=0,typingClearTimer=null;
+let pc=null,localStream=null,activeCall=null,callRole=null,pendingCall=null,myIce=[],appliedIce=0,callPollBusy=false;
 try{currentUser=JSON.parse(localStorage.getItem("jr_chat_user")||"null")}catch(e){}
-
 async function api(path,opt={}){
  const r=await fetch(API+path,{...opt,headers:{...HEAD,...(opt.headers||{})}});
  const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):[];
 }
 function openMenu(){renderGroupTapList();$("drawer").classList.add("open");$("overlay").style.display="block"}
 function closeMenu(){$("drawer").classList.remove("open");$("overlay").style.display="none"}
+function showMenuSection(which){
+ $("menuGroup").style.display=which==="group"?"block":"none";
+ $("menuFriend").style.display=which==="friend"?"block":"none";
+ if(which==="group"){renderGroupTapList();setTimeout(()=>$("group-name").focus(),100)}
+ else setTimeout(()=>$("menu-add-id").focus(),100);
+}
+function focusAddFriend(){closeMenu();$("addFriendTitle").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("add-id").focus(),350)}
 function showRegister(){$("login-section").style.display="none";$("register-section").style.display="block"}
 function showLogin(){$("register-section").style.display="none";$("login-section").style.display="block"}
-
 async function registerUser(){
  const id=$("register-id").value.trim(),name=$("register-name").value.trim();
  if(!/^\d{4}$/.test(id))return $("registerError").textContent="❌ ID must be 4 numbers";
@@ -185,10 +234,7 @@ function goOffline(){
  body:JSON.stringify({is_online:false,typing_to:null,last_seen:new Date().toISOString()})}).catch(()=>{});
 }
 window.addEventListener("pagehide",goOffline);
-document.addEventListener("visibilitychange",()=>{
- if(!currentUser)return;
- if(document.hidden)goOffline();else{heartbeat();syncNow(false)}
-});
+document.addEventListener("visibilitychange",()=>{if(!currentUser)return;if(document.hidden)goOffline();else{heartbeat();syncNow(false)}});
 function typingTarget(){return mode==="group"?S(currentGroup.id):mode==="dm"?S(chattingWith):null}
 function onTyping(){
  const now=Date.now(),target=typingTarget();if(!target)return;
@@ -217,22 +263,28 @@ function copyMyId(){navigator.clipboard?.writeText(currentUser.id);alert("Copied
 function contactsKey(){return "jr_contacts_"+currentUser.id}
 function loadContacts(){try{contacts=JSON.parse(localStorage.getItem(contactsKey())||"[]")}catch(e){contacts=[]}}
 function saveContacts(){localStorage.setItem(contactsKey(),JSON.stringify(contacts))}
-
-async function addContact(){
- const id=$("add-id").value.trim();$("addError").textContent="";$("addSuccess").textContent="";
- if(!/^\d{4}$/.test(id))return $("addError").textContent="❌ Exact 4-digit ID";
- if(id===S(currentUser.id))return $("addError").textContent="❌ Your own ID";
- if(contacts.some(c=>S(c.id)===id))return $("addError").textContent="⚠️ Already added";
+function updateStats(){
+ $("friendCount").textContent=contacts.length;
+ $("groupCount").textContent=groups.length;
+ $("onlineCount").textContent=contacts.filter(c=>isOnline(c.id)).length;
+ $("noFriends").style.display=contacts.length?"none":"block";
+}
+async function addContactFrom(inputId,errId,okId){
+ const id=$(inputId).value.trim();$(errId).textContent="";$(okId).textContent="";
+ if(!/^\d{4}$/.test(id))return $(errId).textContent="❌ Exact 4-digit ID";
+ if(id===S(currentUser.id))return $(errId).textContent="❌ Your own ID";
+ if(contacts.some(c=>S(c.id)===id))return $(errId).textContent="⚠️ Already your friend";
  try{
   const u=await api("chat_users?id=eq."+id+"&select=*");
-  if(!u.length)return $("addError").textContent="❌ No person with ID "+id;
+  if(!u.length)return $(errId).textContent="❌ No person with ID "+id;
   contacts.push({id:S(u[0].id),name:u[0].name});saveContacts();
-  $("add-id").value="";$("addSuccess").textContent="✅ "+u[0].name+" added";syncNow(true);
- }catch(e){$("addError").textContent="❌ "+e.message}
+  $(inputId).value="";$(okId).textContent="✅ "+u[0].name+" added. Friends: "+contacts.length;
+  updateStats();renderList();syncNow(true);
+ }catch(e){$(errId).textContent="❌ "+e.message}
 }
 function renderGroupTapList(){
  const box=$("groupTapList");box.innerHTML="";
- if(!contacts.length){box.innerHTML='<p class="hint">No contacts yet. Type IDs above.</p>';return}
+ if(!contacts.length){box.innerHTML='<p class="hint">No friends yet. Use Add Friend first, or type IDs above.</p>';return}
  contacts.forEach(c=>{
   const selected=selectedForGroup.has(S(c.id));
   const b=document.createElement("button");b.className="addTap";
@@ -249,9 +301,8 @@ async function createGroup(){
  const typed=$("group-members").value.split(/[\s,]+/).map(x=>x.trim()).filter(x=>/^\d{4}$/.test(x));
  const ids=[...new Set([...selectedForGroup,...typed])].filter(x=>x!==S(currentUser.id));
  $("groupError").textContent="";$("groupSuccess").textContent="";
- if(!currentUser)return $("groupError").textContent="❌ Login first";
  if(!name)return $("groupError").textContent="❌ Enter group name";
- if(!ids.length)return $("groupError").textContent="❌ Tap a person or type ID";
+ if(!ids.length)return $("groupError").textContent="❌ Tap a friend or type ID";
  try{
   const users=await api("chat_users?id=in.("+ids.join(",")+")&select=*");
   if(users.length!==ids.length){
@@ -287,7 +338,7 @@ function renderGroupPanel(){
  });
  const tap=$("tapAddList");tap.innerHTML="";
  const addable=contacts.filter(c=>!currentMemberIds().includes(S(c.id)));
- if(!addable.length){tap.innerHTML='<p class="hint">No contacts left to tap-add. Type ID above.</p>';return}
+ if(!addable.length){tap.innerHTML='<p class="hint">No friends left to tap-add. Type ID above.</p>';return}
  addable.forEach(c=>{
   const b=document.createElement("button");b.className="addTap";
   const a=document.createElement("span");a.className="avatar";a.textContent=(c.name[0]||"?").toUpperCase();
@@ -320,7 +371,7 @@ function openDashboard(){
  $("welcome-msg").textContent="Hello, "+currentUser.name;
  $("drawerUser").textContent=currentUser.name+" • ID "+currentUser.id;
  $("myIdText").textContent=currentUser.id;
- loadContacts();renderList();heartbeat();
+ loadContacts();updateStats();renderList();heartbeat();
  clearInterval(heartTimer);heartTimer=setInterval(heartbeat,5000);
  clearInterval(syncTimer);syncTimer=setInterval(()=>{if(!document.hidden)syncNow(false)},1000);
  syncNow(true);
@@ -328,7 +379,7 @@ function openDashboard(){
 function backToDashboard(){
  setPresence(true,null);mode=null;chattingWith=null;currentGroup=null;cancelReply();lastChatHash="";
  $("groupPanel").style.display="none";
- $("chat-section").style.display="none";$("dashboard").style.display="block";renderList();
+ $("chat-section").style.display="none";$("dashboard").style.display="block";updateStats();renderList();
 }
 async function syncNow(force){
  if(!currentUser)return;
@@ -346,12 +397,13 @@ async function syncNow(force){
   users.forEach(u=>presenceMap[S(u.id)]=u);
   const hash=JSON.stringify([msgs,grp,gm,gmsgs,presenceMap]);
   if(force||hash!==lastHash){
-   allMsgs=msgs;groups=grp;groupMembers=gm;groupMsgs=gmsgs;lastHash=hash;
+   allMsgs=msgs;groups=grp;groupMembers=gm;groupMsgs=gmsgs;lastHash=hash;updateStats();
    if(mode){updatePresence();renderChat(false);
     if(mode==="dm")markChatRead();else{markGroupRead();if($("groupPanel").style.display==="block")renderGroupPanel()}}
    else renderList();
   }
   $("dashStatus").textContent="Synced "+new Date().toLocaleTimeString();
+  pollCalls();
  }catch(e){console.log(e)}
 }
 async function markChatRead(){
@@ -372,29 +424,34 @@ function addLongPress(el,fn){
  el.addEventListener("contextmenu",e=>{e.preventDefault();fn()});
  el.addEventListener("click",e=>{if(long){e.preventDefault();e.stopPropagation();long=false}},true);
 }
-function deleteDmChat(c){if(confirm("Delete chat with "+c.name+"?")){contacts=contacts.filter(x=>S(x.id)!==S(c.id));saveContacts();renderList()}}
+function deleteDmChat(c){if(confirm("Delete friend "+c.name+"?")){contacts=contacts.filter(x=>S(x.id)!==S(c.id));saveContacts();updateStats();renderList()}}
 async function leaveGroup(g){
  if(!confirm("Leave group '"+g.name+"'?"))return;
  try{await api("group_members?group_id=eq."+g.id+"&user_id=eq."+currentUser.id,{method:"DELETE"});
- groups=groups.filter(x=>S(x.id)!==S(g.id));renderList();syncNow(true)}catch(e){alert(e.message)}
+ groups=groups.filter(x=>S(x.id)!==S(g.id));updateStats();renderList();syncNow(true)}catch(e){alert(e.message)}
 }
+function countNewDm(c,msgs){let n=0;msgs.forEach(m=>{if(S(m.from_id)===S(c.id)&&!m.read_at)n++});return n}
+function countNewGroup(msgs,readTime){let n=0;msgs.forEach(m=>{if(S(m.from_id)!==S(currentUser.id)&&new Date(m.created_at).getTime()>readTime)n++});return n}
 function renderList(){
- const box=$("chat-list");if(!box)return;box.innerHTML="";
+ const box=$("chat-list");if(!box)return;box.innerHTML="";updateStats();
  const items=[];
  contacts.forEach(c=>{
-  const msgs=dmMsgs(c.id);
-  const item={type:"dm",data:c,unread:msgs.filter(m=>S(m.from_id)===S(c.id)&&!m.read_at).length};
-  item.lastMsg=msgs[msgs.length-1];items.push(item);
+  const msgs=dmMsgs(c.id);const item={};item.kind="dm";item.data=c;
+  item.badge=countNewDm(c,msgs);item.lastMsg=msgs[msgs.length-1];items.push(item);
  });
  groups.forEach(g=>{
-  const msgs=grpMsgs(g.id),read=Number(localStorage.getItem(groupReadKey(g.id))||0);
-  const item={type:"group",data:g,unread:msgs.filter(m=>S(m.from_id)!==S(currentUser.id)&&new Date(m.created_at).getTime()>read).length};
-  item.lastMsg=msgs[msgs.length-1];items.push(item);
+  const msgs=grpMsgs(g.id);const readTime=Number(localStorage.getItem(groupReadKey(g.id))||0);
+  const item={};item.kind="group";item.data=g;
+  item.badge=countNewGroup(msgs,readTime);item.lastMsg=msgs[msgs.length-1];items.push(item);
  });
  items.sort((a,b)=>(b.lastMsg?new Date(b.lastMsg.created_at):0)-(a.lastMsg?new Date(a.lastMsg.created_at):0));
- if(!items.length){box.innerHTML='<div class="empty">🔒 No chats yet.<br>Add person by ID or ☰ create group.</div>';return}
+ if(!items.length){
+  box.innerHTML='<div class="empty">🔒 No chats yet.<br>You have 0 friends.</div>';
+  const b=document.createElement("button");b.className="green";b.textContent="➕ Add Friend";
+  b.onclick=focusAddFriend;box.appendChild(b);return;
+ }
  items.forEach(item=>{
-  const isGroup=item.type==="group",u=item.data;
+  const isGroup=item.kind==="group",u=item.data;
   const typing=isGroup?groupTypingNames(u.id):(isTypingToMe(u.id)?[u.name]:[]);
   const b=document.createElement("button");b.className="userBtn";
   const wrap=document.createElement("span");wrap.className="avatarWrap";
@@ -404,7 +461,7 @@ function renderList(){
   const main=document.createElement("span");main.className="userMain";
   const nm=document.createElement("b");nm.textContent=isGroup?u.name:u.name+" • "+u.id;
   const pv=document.createElement("span");
-  pv.className="preview"+(typing.length?" typingText":item.unread?" unreadText":"");
+  pv.className="preview"+(typing.length?" typingText":item.badge?" boldText":"");
   pv.textContent=typing.length?"✍️ "+typing.join(", ")+" typing..."
    :item.lastMsg?(S(item.lastMsg.from_id)===S(currentUser.id)?"You: ":isGroup?item.lastMsg.from_name+": ":"")+item.lastMsg.text
    :(isGroup?"Tap to chat":lastSeenText(u.id));
@@ -413,7 +470,7 @@ function renderList(){
   main.append(nm,pv,st);
   const meta=document.createElement("span");meta.className="meta";
   const tm=document.createElement("small");tm.textContent=item.lastMsg?fmtTime(item.lastMsg.created_at):"";meta.appendChild(tm);
-  if(item.unread){const bd=document.createElement("span");bd.className="badgeUnread";bd.textContent=item.unread;meta.appendChild(bd)}
+  if(item.badge){const bd=document.createElement("span");bd.className="badgeCount";bd.textContent=item.badge;meta.appendChild(bd)}
   b.append(wrap,main,meta);
   b.onclick=()=>isGroup?openGroup(u):openChat(S(u.id),u.name);
   addLongPress(b,()=>isGroup?leaveGroup(u):deleteDmChat(u));
@@ -436,14 +493,14 @@ function updatePresence(){
 }
 function openChat(id,name){
  mode="dm";chattingWith=S(id);chattingName=name;currentGroup=null;lastChatHash="";cancelReply();
- $("groupPanel").style.display="none";
+ $("groupPanel").style.display="none";$("callBtns").style.display="flex";
  $("dashboard").style.display="none";$("chat-section").style.display="block";
  $("chat-with").textContent=name;$("chatAvatar").className="avatar";$("chatAvatar").textContent=(name[0]||"?").toUpperCase();
  updatePresence();renderChat(true);markChatRead();
 }
 function openGroup(group){
  mode="group";currentGroup=group;chattingWith=null;chattingName=group.name;lastChatHash="";cancelReply();
- $("groupPanel").style.display="none";
+ $("groupPanel").style.display="none";$("callBtns").style.display="none";
  $("dashboard").style.display="none";$("chat-section").style.display="block";
  $("chat-with").textContent=group.name;$("chatAvatar").className="avatar group";$("chatAvatar").textContent="👥";
  updatePresence();renderChat(true);markGroupRead();
@@ -511,6 +568,131 @@ async function sendMessage(){
   }
   cancelReply();await syncNow(true);renderChat(true);
  }catch(e){alert("Send failed: "+e.message);input.value=text}
+}
+/* CALLS */
+async function getMedia(video){
+ return navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:"user"}:false});
+}
+function setupPC(){
+ pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+ localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+ pc.ontrack=e=>{$("remoteVideo").srcObject=e.streams[0];$("callStatus").textContent="🟢 Connected"};
+ pc.onconnectionstatechange=()=>{$("callStatus").textContent="Status: "+pc.connectionState};
+ pc.onicecandidate=async e=>{
+  if(!e.candidate||!activeCall)return;
+  myIce.push(e.candidate.toJSON());
+  const field=callRole==="caller"?"caller_ice":"callee_ice";
+  const body={};body[field]=myIce;
+  try{await api("chat_calls?id=eq."+activeCall.id,{method:"PATCH",body:JSON.stringify(body)})}catch(err){}
+ };
+}
+function showCall(title,video){
+ $("callScreen").style.display="block";$("callTitle").textContent=title;
+ $("callStatus").textContent=video?"🎥 Video call connecting...":"📞 Audio call connecting...";
+ $("localVideo").style.display=video?"block":"none";
+ $("remoteVideo").style.display=video?"block":"none";
+ $("camBtn").style.display=video?"block":"none";
+}
+async function startCall(video){
+ if(mode!=="dm")return alert("Calls work in friend chat");
+ if(activeCall)return alert("Already in a call");
+ try{
+  localStream=await getMedia(video);
+  callRole="caller";myIce=[];appliedIce=0;
+  activeCall={id:"pending",video};
+  showCall((video?"🎥 ":"📞 ")+chattingName,video);
+  $("localVideo").srcObject=localStream;
+  setupPC();
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  const rows=await api("chat_calls",{method:"POST",body:JSON.stringify({
+   caller_id:currentUser.id,caller_name:currentUser.name,callee_id:chattingWith,
+   video:video,status:"ringing",offer:offer,caller_ice:myIce,callee_ice:[]})});
+  activeCall=rows[0];
+  if(myIce.length)await api("chat_calls?id=eq."+activeCall.id,{method:"PATCH",body:JSON.stringify({caller_ice:myIce})});
+  $("callStatus").textContent="Ringing "+chattingName+"...";
+ }catch(e){alert("Call failed. Allow mic/camera. "+e.message);cleanupCall()}
+}
+async function pollCalls(){
+ if(!currentUser||callPollBusy)return;callPollBusy=true;
+ try{
+  if(!activeCall&&!pendingCall){
+   const rows=await api("chat_calls?callee_id=eq."+currentUser.id+"&status=eq.ringing&order=created_at.desc&limit=1&select=*");
+   if(rows.length&&Date.now()-new Date(rows[0].created_at)<60000){
+    pendingCall=rows[0];
+    $("incomingTitle").textContent=pendingCall.video?"🎥 Incoming video call":"📞 Incoming audio call";
+    $("incomingText").textContent=pendingCall.caller_name+" is calling you";
+    $("incoming").style.display="block";
+    if(navigator.vibrate)navigator.vibrate([300,150,300]);
+   }
+  }
+  const id=activeCall&&activeCall.id!=="pending"?activeCall.id:null;
+  if(id){
+   const rows=await api("chat_calls?id=eq."+id+"&select=*");
+   if(rows.length){
+    const row=rows[0];activeCall=row;
+    if(row.status==="ended"||row.status==="rejected"){alert("Call "+row.status);cleanupCall();return}
+    if(callRole==="caller"&&row.answer&&!pc.currentRemoteDescription){
+     await pc.setRemoteDescription(new RTCSessionDescription(row.answer));
+     $("callStatus").textContent="🟢 Answered, connecting...";
+    }
+    const remoteIce=callRole==="caller"?(row.callee_ice||[]):(row.caller_ice||[]);
+    if(pc&&pc.currentRemoteDescription){
+     for(let i=appliedIce;i<remoteIce.length;i++){
+      try{await pc.addIceCandidate(new RTCIceCandidate(remoteIce[i]))}catch(e){}
+     }
+     appliedIce=remoteIce.length;
+    }
+   }
+  }
+ }catch(e){console.log("call poll",e)}
+ callPollBusy=false;
+}
+async function acceptCall(){
+ if(!pendingCall)return;
+ try{
+  activeCall=pendingCall;pendingCall=null;$("incoming").style.display="none";
+  callRole="callee";myIce=[];appliedIce=0;
+  localStream=await getMedia(activeCall.video);
+  showCall((activeCall.video?"🎥 ":"📞 ")+activeCall.caller_name,activeCall.video);
+  $("localVideo").srcObject=localStream;
+  setupPC();
+  await pc.setRemoteDescription(new RTCSessionDescription(activeCall.offer));
+  const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+  await api("chat_calls?id=eq."+activeCall.id,{method:"PATCH",
+   body:JSON.stringify({answer:answer,status:"answered",callee_ice:myIce})});
+  const remoteIce=activeCall.caller_ice||[];
+  for(const c of remoteIce){try{await pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){}}
+  appliedIce=remoteIce.length;
+ }catch(e){alert("Accept failed. Allow mic/camera. "+e.message);cleanupCall()}
+}
+async function rejectCall(){
+ if(pendingCall){
+  try{await api("chat_calls?id=eq."+pendingCall.id,{method:"PATCH",body:JSON.stringify({status:"rejected"})})}catch(e){}
+ }
+ pendingCall=null;$("incoming").style.display="none";
+}
+async function endCall(notify){
+ if(notify&&activeCall&&activeCall.id!=="pending"){
+  try{await api("chat_calls?id=eq."+activeCall.id,{method:"PATCH",body:JSON.stringify({status:"ended"})})}catch(e){}
+ }
+ cleanupCall();
+}
+function cleanupCall(){
+ if(pc){pc.close();pc=null}
+ if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+ activeCall=null;callRole=null;myIce=[];appliedIce=0;
+ $("callScreen").style.display="none";
+ $("remoteVideo").srcObject=null;$("localVideo").srcObject=null;
+}
+function toggleMute(){
+ if(!localStream)return;
+ const t=localStream.getAudioTracks()[0];if(!t)return;
+ t.enabled=!t.enabled;$("muteBtn").textContent=t.enabled?"🎤":"🔇";
+}
+function toggleCam(){
+ if(!localStream)return;
+ const t=localStream.getVideoTracks()[0];if(!t)return;
+ t.enabled=!t.enabled;$("camBtn").textContent=t.enabled?"🎥":"🚫";
 }
 let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").style.display="block"});
