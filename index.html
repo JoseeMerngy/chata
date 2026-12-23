@@ -13,8 +13,7 @@ header img{width:46px;height:46px;border-radius:13px;object-fit:cover;background
 #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40}
 #drawer{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);background:#111827;border-right:1px solid #263244;z-index:50;padding:18px;transform:translateX(-105%);transition:.25s;overflow-y:auto}
 #drawer.open{transform:translateX(0)}
-.drawerTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.drawerTop button{width:42px;height:42px;padding:0;margin:0}
+.drawerTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.drawerTop button{width:42px;height:42px;padding:0;margin:0}
 .container{max-width:560px;margin:auto;padding:16px 12px 90px}
 .card{background:#111827;border:1px solid #1e293b;border-radius:22px;padding:20px;margin-bottom:14px}
 h2{font-size:27px;margin:12px 0 6px}.hint{color:#94a3b8;margin-bottom:12px;line-height:1.5}
@@ -61,26 +60,20 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 .addTap .avatar{width:42px;height:42px}.plus{color:#25D366;font-size:24px;font-weight:900}
 </style></head>
 <body>
-<header>
-<button id="menuBtn" onclick="openMenu()">☰</button>
-<img src="ocon.png" alt="logo">
-<div><div class="logo">Joseph <span>Chat</span> 💬</div><div class="sub">Private • Groups • Typing</div></div>
-</header>
+<header><button id="menuBtn" onclick="openMenu()">☰</button><img src="ocon.png" alt="logo">
+<div><div class="logo">Joseph <span>Chat</span> 💬</div><div class="sub">Private • Groups • Typing</div></div></header>
 
 <div id="overlay" onclick="closeMenu()"></div>
 <aside id="drawer">
 <div class="drawerTop"><h3>☰ Menu</h3><button class="dark" onclick="closeMenu()">✕</button></div>
-<div id="drawerUser" class="hint"></div>
-<hr style="border-color:#1e293b;margin:14px 0">
-<h3>👥 Create Group</h3>
-<p class="hint">Tap contacts below, or type IDs separated by comma.</p>
+<div id="drawerUser" class="hint"></div><hr style="border-color:#1e293b;margin:14px 0">
+<h3>👥 Create Group</h3><p class="hint">Tap contacts, or type IDs separated by comma.</p>
 <input id="group-name" placeholder="Group name e.g. Family 🔥">
 <input id="group-members" placeholder="IDs: 1234,5678">
 <div id="groupTapList"></div>
 <div class="error" id="groupError"></div><div class="success" id="groupSuccess"></div>
 <button class="green" onclick="createGroup()">Create Group</button>
 <hr style="border-color:#1e293b;margin:14px 0">
-<button class="dark" onclick="closeMenu();document.getElementById('add-id')?.focus()">➕ Add Person by ID</button>
 <button class="dark" onclick="logout()">Logout</button>
 </aside>
 
@@ -109,41 +102,33 @@ button{width:100%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-
 <div class="addRow"><input id="add-id" inputmode="numeric" maxlength="4" placeholder="0000">
 <button class="green" onclick="addContact()">Add</button></div>
 <div class="error" id="addError"></div><div class="success" id="addSuccess"></div>
-<p class="hint">Create group: tap ☰ top-left.</p>
-</div>
+<p class="hint">Create group: tap ☰ top-left.</p></div>
 <div class="card"><h3>💬 My Chats</h3><p class="hint">Long-press chat to delete / leave.</p>
 <div id="chat-list"></div><div class="status" id="dashStatus"></div></div>
 </div>
 
 <div id="chat-section" style="display:none"><div class="card">
-<div class="top">
-<div class="chatHead" onclick="toggleGroupPanel()">
+<div class="top"><div class="chatHead" onclick="toggleGroupPanel()">
 <div class="avatarWrap"><div class="avatar" id="chatAvatar">?</div><span class="presence" id="chatPresence"></span></div>
 <div><strong id="chat-with"></strong><div class="sub" id="chatSub"></div></div></div>
 <button class="dark" onclick="backToDashboard()">← Back</button></div>
 
-<div id="groupPanel">
-<h3 id="groupPanelTitle">👥 Group Members</h3>
-<div id="currentMembers"></div>
-<hr style="border-color:#1e293b;margin:14px 0">
-<h4>➕ Add Member</h4>
-<p class="hint">Tap a person to add instantly, or type their ID.</p>
+<div id="groupPanel"><h3 id="groupPanelTitle">👥 Group Members</h3><div id="currentMembers"></div>
+<hr style="border-color:#1e293b;margin:14px 0"><h4>➕ Add Member</h4>
+<p class="hint">Tap person to add instantly, or type ID.</p>
 <div class="addRow"><input id="add-member-id" inputmode="numeric" maxlength="4" placeholder="0000">
 <button class="green" onclick="addMemberById()">Add</button></div>
 <div class="error" id="memberError"></div><div class="success" id="memberSuccess"></div>
-<div id="tapAddList"></div>
-</div>
+<div id="tapAddList"></div></div>
 
 <div class="chat-box" id="chat-box"></div>
 <div class="replyBar" id="replyBar"><div><b id="replyName"></b><p id="replyText"></p></div>
 <button class="dark" onclick="cancelReply()">✕</button></div>
-<div class="sendRow">
-<input id="message-input" placeholder="Type a message..." autocomplete="off"
- oninput="onTyping()" onkeydown="if(event.key==='Enter')sendMessage()">
+<div class="sendRow"><input id="message-input" placeholder="Type a message..." autocomplete="off"
+oninput="onTyping()" onkeydown="if(event.key==='Enter')sendMessage()">
 <button class="green" onclick="sendMessage()">➤</button></div>
 <div class="status">Group: tap group name for members • ↩ reply • 🗑 delete yours</div>
-</div></div>
-</div>
+</div></div></div>
 <button id="installBtn" class="green" onclick="installApp()">📲 Install App</button>
 
 <script>
@@ -187,8 +172,6 @@ async function loginUser(){
   localStorage.setItem("jr_chat_user",JSON.stringify(currentUser));openDashboard();
  }catch(e){$("loginError").textContent="❌ "+e.message}
 }
-
-/* GENUINE ONLINE + TYPING */
 async function setPresence(online,typingTo){
  if(!currentUser)return;
  const body={is_online:online,last_seen:new Date().toISOString()};
@@ -198,10 +181,8 @@ async function setPresence(online,typingTo){
 function heartbeat(){if(currentUser&&!document.hidden)setPresence(true)}
 function goOffline(){
  if(!currentUser)return;
- fetch(API+"chat_users?id=eq."+currentUser.id,{
-  method:"PATCH",keepalive:true,headers:HEAD,
-  body:JSON.stringify({is_online:false,typing_to:null,last_seen:new Date().toISOString()})
- }).catch(()=>{});
+ fetch(API+"chat_users?id=eq."+currentUser.id,{method:"PATCH",keepalive:true,headers:HEAD,
+ body:JSON.stringify({is_online:false,typing_to:null,last_seen:new Date().toISOString()})}).catch(()=>{});
 }
 window.addEventListener("pagehide",goOffline);
 document.addEventListener("visibilitychange",()=>{
@@ -212,31 +193,23 @@ function typingTarget(){return mode==="group"?S(currentGroup.id):mode==="dm"?S(c
 function onTyping(){
  const now=Date.now(),target=typingTarget();if(!target)return;
  if(now-lastTypingSent>1800){lastTypingSent=now;setPresence(true,target)}
- clearTimeout(typingClearTimer);
- typingClearTimer=setTimeout(()=>setPresence(true,null),3000);
+ clearTimeout(typingClearTimer);typingClearTimer=setTimeout(()=>setPresence(true,null),3000);
 }
-function isOnline(id){
- const u=presenceMap[S(id)];
- return !!(u&&u.is_online&&Date.now()-new Date(u.last_seen)<15000);
-}
-function isTypingToMe(id){
- const u=presenceMap[S(id)];
- return !!(u&&S(u.typing_to)===S(currentUser.id)&&Date.now()-new Date(u.typing_at)<4500);
-}
+function isOnline(id){const u=presenceMap[S(id)];return !!(u&&u.is_online&&Date.now()-new Date(u.last_seen)<15000)}
+function isTypingToMe(id){const u=presenceMap[S(id)];return !!(u&&S(u.typing_to)===S(currentUser.id)&&Date.now()-new Date(u.typing_at)<4500)}
 function groupTypingNames(groupId){
  return groupMembers.filter(m=>S(m.group_id)===S(groupId)&&S(m.user_id)!==S(currentUser.id))
-  .filter(m=>{const u=presenceMap[S(m.user_id)];
-   return u&&S(u.typing_to)===S(groupId)&&Date.now()-new Date(u.typing_at)<4500})
-  .map(m=>m.user_name);
+ .filter(m=>{const u=presenceMap[S(m.user_id)];return u&&S(u.typing_to)===S(groupId)&&Date.now()-new Date(u.typing_at)<4500})
+ .map(m=>m.user_name);
 }
 function lastSeenText(id){
  if(isTypingToMe(id))return "✍️ typing...";
  if(isOnline(id))return "🟢 Online";
  const u=presenceMap[S(id)];if(!u||!u.last_seen)return "⚪ Offline";
- const m=Math.floor((Date.now()-new Date(u.last_seen))/60000);
- if(m<1)return "⚪ Last seen just now";
- if(m<60)return "⚪ Last seen "+m+" min ago";
- const h=Math.floor(m/60);if(h<24)return "⚪ Last seen "+h+" hr ago";
+ const mins=Math.floor((Date.now()-new Date(u.last_seen))/60000);
+ if(mins<1)return "⚪ Last seen just now";
+ if(mins<60)return "⚪ Last seen "+mins+" min ago";
+ const hrs=Math.floor(mins/60);if(hrs<24)return "⚪ Last seen "+hrs+" hr ago";
  return "⚪ Last seen "+new Date(u.last_seen).toLocaleDateString();
 }
 function logout(){goOffline();currentUser=null;localStorage.removeItem("jr_chat_user");clearInterval(syncTimer);clearInterval(heartTimer);location.reload()}
@@ -246,8 +219,7 @@ function loadContacts(){try{contacts=JSON.parse(localStorage.getItem(contactsKey
 function saveContacts(){localStorage.setItem(contactsKey(),JSON.stringify(contacts))}
 
 async function addContact(){
- const id=$("add-id").value.trim();
- $("addError").textContent="";$("addSuccess").textContent="";
+ const id=$("add-id").value.trim();$("addError").textContent="";$("addSuccess").textContent="";
  if(!/^\d{4}$/.test(id))return $("addError").textContent="❌ Exact 4-digit ID";
  if(id===S(currentUser.id))return $("addError").textContent="❌ Your own ID";
  if(contacts.some(c=>S(c.id)===id))return $("addError").textContent="⚠️ Already added";
@@ -260,19 +232,15 @@ async function addContact(){
 }
 function renderGroupTapList(){
  const box=$("groupTapList");box.innerHTML="";
- if(!contacts.length){box.innerHTML='<p class="hint">No contacts yet. Add person by ID first, or type IDs above.</p>';return}
+ if(!contacts.length){box.innerHTML='<p class="hint">No contacts yet. Type IDs above.</p>';return}
  contacts.forEach(c=>{
   const selected=selectedForGroup.has(S(c.id));
   const b=document.createElement("button");b.className="addTap";
-  b.innerHTML="";
   const a=document.createElement("span");a.className="avatar";a.textContent=(c.name[0]||"?").toUpperCase();
   const d=document.createElement("span");d.style.flex="1";d.textContent=c.name+" • "+c.id;
   const p=document.createElement("span");p.className="plus";p.textContent=selected?"✓":"+";
   b.append(a,d,p);
-  b.onclick=()=>{
-   selected?selectedForGroup.delete(S(c.id)):selectedForGroup.add(S(c.id));
-   renderGroupTapList();
-  };
+  b.onclick=()=>{selected?selectedForGroup.delete(S(c.id)):selectedForGroup.add(S(c.id));renderGroupTapList()};
   box.appendChild(b);
  });
 }
@@ -283,7 +251,7 @@ async function createGroup(){
  $("groupError").textContent="";$("groupSuccess").textContent="";
  if(!currentUser)return $("groupError").textContent="❌ Login first";
  if(!name)return $("groupError").textContent="❌ Enter group name";
- if(!ids.length)return $("groupError").textContent="❌ Tap a person or type an ID";
+ if(!ids.length)return $("groupError").textContent="❌ Tap a person or type ID";
  try{
   const users=await api("chat_users?id=in.("+ids.join(",")+")&select=*");
   if(users.length!==ids.length){
@@ -293,34 +261,25 @@ async function createGroup(){
   const g=await api("chat_groups",{method:"POST",body:JSON.stringify({name,created_by:currentUser.id})});
   await api("group_members",{method:"POST",body:JSON.stringify([
    {group_id:g[0].id,user_id:currentUser.id,user_name:currentUser.name},
-   ...users.map(u=>({group_id:g[0].id,user_id:S(u.id),user_name:u.name}))
-  ])});
+   ...users.map(u=>({group_id:g[0].id,user_id:S(u.id),user_name:u.name}))])});
   selectedForGroup.clear();$("group-name").value="";$("group-members").value="";
   closeMenu();await syncNow(true);openGroup(g[0]);
  }catch(e){$("groupError").textContent="❌ "+e.message}
 }
-
-/* ADD MEMBER INSIDE GROUP */
-function currentMemberIds(){
- return groupMembers.filter(m=>S(m.group_id)===S(currentGroup.id)).map(m=>S(m.user_id));
-}
+function currentMemberIds(){return groupMembers.filter(m=>S(m.group_id)===S(currentGroup.id)).map(m=>S(m.user_id))}
 function toggleGroupPanel(){
  if(mode!=="group")return;
- const p=$("groupPanel");
- p.style.display=p.style.display==="block"?"none":"block";
- renderGroupPanel();
+ const p=$("groupPanel");p.style.display=p.style.display==="block"?"none":"block";renderGroupPanel();
 }
 function renderGroupPanel(){
  if(mode!=="group")return;
  $("groupPanelTitle").textContent="👥 "+currentGroup.name+" Members";
- const members=groupMembers.filter(m=>S(m.group_id)===S(currentGroup.id));
  const box=$("currentMembers");box.innerHTML="";
- members.forEach(m=>{
+ groupMembers.filter(m=>S(m.group_id)===S(currentGroup.id)).forEach(m=>{
   const row=document.createElement("div");row.className="memberRow";
   const a=document.createElement("span");a.className="avatar";a.textContent=(m.user_name[0]||"?").toUpperCase();
   const d=document.createElement("div");
   const online=S(m.user_id)===S(currentUser.id)||isOnline(m.user_id);
-  d.innerHTML="";
   const b=document.createElement("b");b.textContent=m.user_name+(S(m.user_id)===S(currentUser.id)?" (You)":"");
   const s=document.createElement("span");s.className="preview"+(online?" onlineText":"");
   s.textContent=(online?"🟢 Online":"⚪ Offline")+" • "+m.user_id;
@@ -328,42 +287,33 @@ function renderGroupPanel(){
  });
  const tap=$("tapAddList");tap.innerHTML="";
  const addable=contacts.filter(c=>!currentMemberIds().includes(S(c.id)));
- if(!addable.length){
-  tap.innerHTML='<p class="hint">No contacts left to tap-add. Type an ID above.</p>';return;
- }
+ if(!addable.length){tap.innerHTML='<p class="hint">No contacts left to tap-add. Type ID above.</p>';return}
  addable.forEach(c=>{
   const b=document.createElement("button");b.className="addTap";
   const a=document.createElement("span");a.className="avatar";a.textContent=(c.name[0]||"?").toUpperCase();
   const d=document.createElement("span");d.style.flex="1";d.textContent=c.name+" • "+c.id;
   const p=document.createElement("span");p.className="plus";p.textContent="+";
-  b.append(a,d,p);b.onclick=()=>addMember(c);
-  tap.appendChild(b);
+  b.append(a,d,p);b.onclick=()=>addMember(c);tap.appendChild(b);
  });
 }
 async function addMember(user){
  $("memberError").textContent="";$("memberSuccess").textContent="";
- if(currentMemberIds().includes(S(user.id)))
-  return $("memberError").textContent="⚠️ "+user.name+" already in group";
+ if(currentMemberIds().includes(S(user.id)))return $("memberError").textContent="⚠️ Already in group";
  try{
-  await api("group_members",{method:"POST",body:JSON.stringify({
-   group_id:currentGroup.id,user_id:S(user.id),user_name:user.name
-  })});
-  $("memberSuccess").textContent="✅ "+user.name+" added to group";
+  await api("group_members",{method:"POST",body:JSON.stringify({group_id:currentGroup.id,user_id:S(user.id),user_name:user.name})});
+  $("memberSuccess").textContent="✅ "+user.name+" added";
   await syncNow(true);renderGroupPanel();updatePresence();
  }catch(e){$("memberError").textContent="❌ "+e.message}
 }
 async function addMemberById(){
  const id=$("add-member-id").value.trim();
- $("memberError").textContent="";$("memberSuccess").textContent="";
  if(!/^\d{4}$/.test(id))return $("memberError").textContent="❌ Exact 4-digit ID";
  try{
   const u=await api("chat_users?id=eq."+id+"&select=*");
   if(!u.length)return $("memberError").textContent="❌ No person with ID "+id;
-  $("add-member-id").value="";
-  await addMember({id:S(u[0].id),name:u[0].name});
+  $("add-member-id").value="";await addMember({id:S(u[0].id),name:u[0].name});
  }catch(e){$("memberError").textContent="❌ "+e.message}
 }
-
 function openDashboard(){
  $("login-section").style.display="none";$("register-section").style.display="none";
  $("chat-section").style.display="none";$("dashboard").style.display="block";
@@ -376,8 +326,7 @@ function openDashboard(){
  syncNow(true);
 }
 function backToDashboard(){
- setPresence(true,null);
- mode=null;chattingWith=null;currentGroup=null;cancelReply();lastChatHash="";
+ setPresence(true,null);mode=null;chattingWith=null;currentGroup=null;cancelReply();lastChatHash="";
  $("groupPanel").style.display="none";
  $("chat-section").style.display="none";$("dashboard").style.display="block";renderList();
 }
@@ -398,7 +347,8 @@ async function syncNow(force){
   const hash=JSON.stringify([msgs,grp,gm,gmsgs,presenceMap]);
   if(force||hash!==lastHash){
    allMsgs=msgs;groups=grp;groupMembers=gm;groupMsgs=gmsgs;lastHash=hash;
-   if(mode){updatePresence();renderChat(false);if(mode==="dm")markChatRead();else{markGroupRead();if($("groupPanel").style.display==="block")renderGroupPanel()}}
+   if(mode){updatePresence();renderChat(false);
+    if(mode==="dm")markChatRead();else{markGroupRead();if($("groupPanel").style.display==="block")renderGroupPanel()}}
    else renderList();
   }
   $("dashStatus").textContent="Synced "+new Date().toLocaleTimeString();
@@ -407,7 +357,7 @@ async function syncNow(force){
 async function markChatRead(){
  if(!allMsgs.some(m=>S(m.from_id)===S(chattingWith)&&S(m.to_id)===S(currentUser.id)&&!m.read_at))return;
  try{await api("chat_messages?from_id=eq."+chattingWith+"&to_id=eq."+currentUser.id+"&read_at=is.null",
-  {method:"PATCH",body:JSON.stringify({read_at:new Date().toISOString()})})}catch(e){}
+ {method:"PATCH",body:JSON.stringify({read_at:new Date().toISOString()})})}catch(e){}
 }
 function groupReadKey(id){return "jr_gread_"+currentUser.id+"_"+id}
 function markGroupRead(){if(currentGroup)localStorage.setItem(groupReadKey(currentGroup.id),Date.now())}
@@ -433,15 +383,15 @@ function renderList(){
  const items=[];
  contacts.forEach(c=>{
   const msgs=dmMsgs(c.id);
-  items.push({type:"dm",data:c,[STRIPPED] msgs[msgs.length-1],
-   unread:msgs.filter(m=>S(m.from_id)===S(c.id)&&!m.read_at).length});
+  const item={type:"dm",data:c,unread:msgs.filter(m=>S(m.from_id)===S(c.id)&&!m.read_at).length};
+  item.lastMsg=msgs[msgs.length-1];items.push(item);
  });
  groups.forEach(g=>{
   const msgs=grpMsgs(g.id),read=Number(localStorage.getItem(groupReadKey(g.id))||0);
-  items.push({type:"group",data:g,[STRIPPED] msgs[msgs.length-1],
-   unread:msgs.filter(m=>S(m.from_id)!==S(currentUser.id)&&new Date(m.created_at)>read).length});
+  const item={type:"group",data:g,unread:msgs.filter(m=>S(m.from_id)!==S(currentUser.id)&&new Date(m.created_at).getTime()>read).length};
+  item.lastMsg=msgs[msgs.length-1];items.push(item);
  });
- items.sort((a,b)=>(b.last?new Date(b.last.created_at):0)-(a.last?new Date(a.last.created_at):0));
+ items.sort((a,b)=>(b.lastMsg?new Date(b.lastMsg.created_at):0)-(a.lastMsg?new Date(a.lastMsg.created_at):0));
  if(!items.length){box.innerHTML='<div class="empty">🔒 No chats yet.<br>Add person by ID or ☰ create group.</div>';return}
  items.forEach(item=>{
   const isGroup=item.type==="group",u=item.data;
@@ -456,13 +406,13 @@ function renderList(){
   const pv=document.createElement("span");
   pv.className="preview"+(typing.length?" typingText":item.unread?" unreadText":"");
   pv.textContent=typing.length?"✍️ "+typing.join(", ")+" typing..."
-   :item.last?(S(item.last.from_id)===S(currentUser.id)?"You: ":isGroup?item.last.from_name+": ":"")+item.last.text
+   :item.lastMsg?(S(item.lastMsg.from_id)===S(currentUser.id)?"You: ":isGroup?item.lastMsg.from_name+": ":"")+item.lastMsg.text
    :(isGroup?"Tap to chat":lastSeenText(u.id));
   const st=document.createElement("span");st.className="preview"+(!isGroup&&isOnline(u.id)?" onlineText":"");
   st.textContent=isGroup?groupMembers.filter(m=>S(m.group_id)===S(u.id)).map(m=>m.user_name).join(", "):lastSeenText(u.id);
   main.append(nm,pv,st);
   const meta=document.createElement("span");meta.className="meta";
-  const tm=document.createElement("small");tm.textContent=item.last?fmtTime(item.last.created_at):"";meta.appendChild(tm);
+  const tm=document.createElement("small");tm.textContent=item.lastMsg?fmtTime(item.lastMsg.created_at):"";meta.appendChild(tm);
   if(item.unread){const bd=document.createElement("span");bd.className="badgeUnread";bd.textContent=item.unread;meta.appendChild(bd)}
   b.append(wrap,main,meta);
   b.onclick=()=>isGroup?openGroup(u):openChat(S(u.id),u.name);
@@ -476,8 +426,7 @@ function updatePresence(){
   const typing=groupTypingNames(currentGroup.id);
   sub.textContent=typing.length?"✍️ "+typing.join(", ")+" typing..."
    :"👥 "+groupMembers.filter(m=>S(m.group_id)===S(currentGroup.id)).map(m=>m.user_name).join(", ")+" • tap for members";
-  sub.className="sub"+(typing.length?" typingText":"");
-  $("chatPresence").style.display="none";
+  sub.className="sub"+(typing.length?" typingText":"");$("chatPresence").style.display="none";
  }else{
   sub.textContent=lastSeenText(chattingWith);
   sub.className="sub"+(isTypingToMe(chattingWith)?" typingText":isOnline(chattingWith)?" onlineText":"");
